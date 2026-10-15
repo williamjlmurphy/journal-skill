@@ -21,6 +21,7 @@ def main():
     ap.add_argument('--prologue-title', default='Why this exists')
     ap.add_argument('--prologue', required=True, help='text file, blank line between paragraphs')
     ap.add_argument('--footer', default='Nothing recorded yet.')
+    ap.add_argument('--theme', choices=['light', 'dark', 'auto'], default='light', help='auto follows the viewer\'s system')
     ap.add_argument('--root', default='.', help='project root (where .journal.json goes)')
     a = ap.parse_args()
 
@@ -37,7 +38,7 @@ def main():
     subs = {
         '{{TITLE}}': e(a.title), '{{KICKER}}': e(a.kicker), '{{HEADLINE}}': e(a.headline),
         '{{STANDFIRST}}': e(a.standfirst), '{{PROLOGUE_TITLE}}': e(a.prologue_title),
-        '{{PROLOGUE}}': paras(Path(a.prologue).read_text(encoding='utf-8')), '{{FOOTER}}': e(a.footer),
+        '{{PROLOGUE}}': paras(Path(a.prologue).read_text(encoding='utf-8')), '{{FOOTER}}': e(a.footer), '{{THEME}}': a.theme,
     }
     for k, v in subs.items():
         page = page.replace(k, v)

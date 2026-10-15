@@ -23,6 +23,7 @@ def main():
     ap.add_argument('--journal', required=True)
     ap.add_argument('--spec', required=True)
     ap.add_argument('--footer')
+    ap.add_argument('--at', type=int, help='insert as this entry number; later entries shift up')
     a = ap.parse_args()
 
     path = Path(a.journal)
@@ -72,6 +73,14 @@ def main():
     for src in re.findall(r'<img[^>]+src="([^"]+)"', body):
         if not re.match(r'(https?:|data:)', src) and not (path.parent / src).exists():
             print(f'warning: image not found: {path.parent / src}', file=sys.stderr)
+
+    if a.at is not None:
+        if not 1 <= a.at <= n:
+            sys.exit(f'--at must be between 1 and {n}')
+        if a.at != n:
+            import renumber
+            page, _ = renumber.apply(page, move=n, to=a.at)
+            n, eid = a.at, f'e{a.at:02d}'
 
     path.write_text(page, encoding='utf-8')
     print(json.dumps({'id': eid, 'number': n}))

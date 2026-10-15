@@ -1,6 +1,6 @@
 ---
 name: journal
-description: Add an entry to the project's design journal, or start a new journal. Use when the user runs /journal, or asks to "journal this", "log this decision", "add a journal entry", "fix journal entry 12", or "start a design journal". The journal is one private web page (an Artifact) with one entry per design decision: what looked right, what went wrong, what replaced it, and a lesson. `/journal [description]` adds an entry; `/journal edit <n>` changes an existing entry; `/journal create` starts a journal (also runs automatically when the project has no .journal.json).
+description: Add an entry to the project's design journal, or start a new journal. Use when the user runs /journal, or asks to "journal this", "log this decision", "add a journal entry", "fix journal entry 12", or "start a design journal". The journal is one private web page (an Artifact) with one entry per design decision: what looked right, what went wrong, what replaced it, and a lesson. `/journal [description]` adds an entry; `/journal edit <n>` changes an existing entry; `/journal delete <n>`, `/journal move <n> <to>` and `/journal theme <light|dark|auto>` reshape the journal; `/journal create` starts a journal (also runs automatically when the project has no .journal.json).
 ---
 
 # /journal
@@ -8,13 +8,13 @@ description: Add an entry to the project's design journal, or start a new journa
 Keeps a design journal for the current project. One web page, one entry per design decision.
 
 - `/journal [description]` adds one entry. A description is the topic. With none, work the topic out yourself (step 1).
-- `/journal edit <n>` changes an existing entry (see Editing an entry).
+- `/journal edit <n>` changes an existing entry. `/journal delete <n>` and `/journal move <n> <to>` remove or reorder entries. `/journal theme <light|dark|auto>` changes the page theme. See the sections below.
 - `/journal create` starts a new journal. If the project root has no `.journal.json`, do this first, then offer the entry. Follow `references/create.md` and stop reading here.
 
 Skill files live in `~/.claude/skills/journal/`. The journal's location and published URL are in `.journal.json` at the project root:
 
 ```json
-{ "file": "marketing/journal/bravura-journal.html", "title": "Bravura Design Journal", "artifact": "https://claude.ai/artifact/..." }
+{ "file": "marketing/journal/acme-journal.html", "title": "Acme Design Journal", "artifact": "https://claude.ai/artifact/..." }
 ```
 
 `artifact` may be missing until the first publish.
@@ -57,8 +57,10 @@ Write the spec to your scratchpad, not the project:
 Run:
 
 ```
-python3 ~/.claude/skills/journal/scripts/add_entry.py --journal <file> --spec <spec.json> [--footer "..."]
+python3 ~/.claude/skills/journal/scripts/add_entry.py --journal <file> --spec <spec.json> [--footer "..."] [--at <n>]
 ```
+
+Add `--at <n>` to insert the entry as number `n` between existing ones. Later entries shift up and everything is renumbered.
 
 It numbers the entry (highest `eNN` + 1), places it before the closing footer, adds the side-rail link and the contents line, warns about missing image files, and prints `{"id": "e25", "number": 25}`.
 
@@ -83,7 +85,28 @@ Two or three lines: entry number and title, the link, anything skipped. Say the 
 python3 ~/.claude/skills/journal/scripts/edit_entry.py --journal <file> --number <n> --spec <spec.json>
 ```
 
-It keeps the entry's number and position and updates the rail and contents. Then publish and report as in steps 5 and 6. Reordering is not supported, because entry numbers are fixed.
+It keeps the entry's number and position and updates the rail and contents. Then publish and report as in steps 5 and 6. 
+
+## Deleting and moving entries
+
+`/journal delete <n>` removes entry `n`. `/journal move <n> <to>` makes entry `n` become entry `to`. Confirm a delete with the user first, naming the entry title, because the text is gone from the file (it stays in the published page's history only).
+
+```
+python3 ~/.claude/skills/journal/scripts/renumber.py --journal <file> --delete <n>
+python3 ~/.claude/skills/journal/scripts/renumber.py --journal <file> --move <n> --to <to>
+```
+
+Both renumber every entry, the side rail and the contents list. Links between entries inside bodies (`href="#e05"`) follow the renumbering. Then publish and report as in steps 5 and 6, and say which numbers changed.
+
+## Theme
+
+`/journal theme <light|dark|auto>` switches the page (`auto` follows the viewer's system setting):
+
+```
+python3 ~/.claude/skills/journal/scripts/set_theme.py --journal <file> --theme <mode>
+```
+
+Pages made before themes existed have no `data-theme` attribute; the script says so instead of guessing. Publish afterwards.
 
 ## Never
 

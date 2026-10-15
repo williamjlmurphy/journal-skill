@@ -10,7 +10,7 @@ Do not interview first. Read `CLAUDE.md`, the README, any memory files, and `git
 
 Fill in your guesses so the user can just say yes.
 
-1. Name and kicker. Example: title `Bravura Design Journal`, kicker `Design journal`.
+1. Name and kicker. Example: title `Acme Design Journal`, kicker `Design journal`.
 2. Why it started, for the prologue (one or two sentences). Offer your draft.
 3. Where to save it. Default `marketing/journal/` if `marketing/` exists, else `docs/journal/`.
 
@@ -28,10 +28,11 @@ python3 ~/.claude/skills/journal/scripts/new_journal.py \
   --title "<Title>" --kicker "<Kicker>" \
   --headline "<Headline>" --standfirst "<One or two sentences under the headline>" \
   --prologue-title "Why this exists" --prologue <prologue.txt> \
-  --footer "<Where it stands, one paragraph>"
+  --footer "<Where it stands, one paragraph>" \
+  --theme light
 ```
 
-It fills the template, creates `img/` beside the page, and writes `.journal.json` at the project root. It refuses to overwrite an existing file.
+`--theme` is `light` (default), `dark` or `auto`; only ask if the user mentions it. It fills the template, creates `img/` beside the page, and writes `.journal.json` at the project root. It refuses to overwrite an existing file.
 
 If the journal folder is not gitignored, say so in the reply. Do not edit `.gitignore` or commit.
 

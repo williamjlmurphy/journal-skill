@@ -5,6 +5,8 @@ A Claude Code skill that keeps a project's design journal as one private web pag
 - `/journal create` starts a journal. Run this first. It also runs automatically when the project has no `.journal.json`.
 - `/journal [description]` adds an entry. With no description it works out the topic from the conversation and recent commits. Say "preview" to see the draft before it is inserted.
 - `/journal edit <n>` changes an existing entry in place.
+- `/journal delete <n>` removes an entry. `/journal move <n> <to>` reorders. Everything renumbers.
+- `/journal theme <light|dark|auto>` switches the page theme.
 
 ## Editing an entry
 
@@ -20,7 +22,19 @@ How it works:
 2. `scripts/edit_entry.py` swaps the entry in place. Its number and position stay the same, and the side rail and contents line update to match.
 3. Claude republishes the file to the same link, as with a new entry.
 
-Reordering and deleting entries are not supported, because entry numbers are fixed. To remove one, edit the HTML by hand.
+To remove or reorder entries use `delete` and `move`.
+
+## Deleting, moving and inserting
+
+- `/journal delete 4` removes entry 4 after Claude confirms the title with you.
+- `/journal move 7 2` makes entry 7 become entry 2; entries 2 to 6 shift down one.
+- `/journal` with "put it between 3 and 4" inserts a new entry as number 4 and shifts the rest up.
+
+Each renumbers every entry, the side rail and the contents list. Links between entries inside bodies follow the renumbering.
+
+## Theme
+
+`/journal theme dark` (or `light`, or `auto` to follow the viewer's system setting). New journals default to light. Pages made before themes existed have no `data-theme` attribute, so the command refuses and tells you what to copy from the template.
 
 ## Install
 
@@ -42,6 +56,8 @@ journal/
   scripts/new_journal.py        builds a page from the template, writes .journal.json
   scripts/add_entry.py          inserts an entry, updates rail and contents
   scripts/edit_entry.py         changes one existing entry
+  scripts/renumber.py           deletes or moves entries and renumbers
+  scripts/set_theme.py          switches light, dark or auto
   assets/journal-template.html  page CSS, side-rail script, empty skeleton
 ```
 
@@ -51,11 +67,12 @@ journal/
 
 - Voice and behaviour: edit `SKILL.md` and `references/voice.md`. They are plain-English instructions.
 - Look of the page: edit the CSS in `assets/journal-template.html` (affects new journals; edit an existing journal's HTML to change that one).
-- Entry fields or markup: edit `scripts/add_entry.py` and `scripts/edit_entry.py`.
+- Entry fields or markup: edit `scripts/add_entry.py` and `scripts/edit_entry.py`. If you change the markup, update `scripts/renumber.py` too.
+- Theme colours: the `:root` variables and the `html[data-theme="dark"]` block in the template.
 - Per project: `.journal.json` at the project root sets the journal file, title and published link.
 
 The local HTML file is the source of truth; the Artifact is its private published copy, republished to the same link on each change.
 
 ## Status
 
-The scripts are tested end to end (create a page, add entries, footer replace, missing-image warning). The template was rebuilt from the handoff description, not copied from the Bravura journal, so compare its CSS with `bravura-journal.html` and port any differences. Not yet run as a live skill: triggering, topic inference, and the Artifact publish step.
+The scripts are tested end to end (create a page, add entries, footer replace, missing-image warning). The template was written from a description, not copied from an existing journal, so if you already have a journal page, compare its CSS with the template and port any differences. Not yet run as a live skill: triggering, topic inference, and the Artifact publish step.
