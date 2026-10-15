@@ -3,7 +3,8 @@
 A Claude Code skill that keeps a project's design journal as one private web page (an Artifact), with one entry per design decision.
 
 - `/journal create` starts a journal. Run this first. It also runs automatically when the project has no `.journal.json`.
-- `/journal [description]` adds an entry. With no description it works out the topic from the conversation and recent commits. Say "preview" to see the draft before it is inserted.
+- `/journal entry [description]` adds an entry. With no description it works out the topic from the conversation and recent commits. Say "preview" to see the draft before it is inserted.
+- `/journal format` asks how the journal should look and read (style, colours, fonts, width, entry length, pictures) and applies it.
 - `/journal edit <n>` changes an existing entry in place.
 - `/journal delete <n>` removes an entry. `/journal reorder <n> <to>` reorders. Everything renumbers.
 - `/journal theme <light|dark|auto>` switches the page theme.
@@ -25,11 +26,20 @@ How it works:
 
 To remove or reorder entries use `delete` and `move`.
 
+## Format
+
+`/journal format` opens a short form (Claude's question tool) and applies your answers. You can set:
+
+- Look, saved in the page: theme (light, dark, auto), accent colour, fonts (`editorial` serif, `clean` sans, `classic` Georgia), page width, text size.
+- Content, saved in `.journal.json`: entry length (short is 2 to 3 paragraphs, medium 3 to 6, long 6 to 10), how often to include pictures, and free-text notes such as "dry, no jokes".
+
+Every later `/journal entry` follows the saved content settings. After a look change, `/journal sync` can copy it into the template so future journals match.
+
 ## Deleting, reordering and inserting
 
 - `/journal delete 4` removes entry 4 after Claude confirms the title with you.
 - `/journal reorder 7 2` makes entry 7 become entry 2; entries 2 to 6 shift down one.
-- `/journal` with "put it between 3 and 4" inserts a new entry as number 4 and shifts the rest up.
+- `/journal entry` with "put it between 3 and 4" inserts a new entry as number 4 and shifts the rest up.
 
 Each renumbers every entry, the side rail and the contents list. Links between entries inside bodies follow the renumbering.
 
@@ -62,6 +72,7 @@ journal/
   scripts/add_entry.py          inserts an entry, updates rail and contents
   scripts/edit_entry.py         changes one existing entry
   scripts/renumber.py           deletes or reorders entries and renumbers
+  scripts/set_format.py         applies /journal format answers
   scripts/set_theme.py          switches light, dark or auto
   scripts/check_drift.py        compares and syncs CSS between a journal and the template
   assets/journal-template.html  page CSS, side-rail script, empty skeleton

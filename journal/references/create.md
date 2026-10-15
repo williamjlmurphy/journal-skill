@@ -44,6 +44,6 @@ Add entries oldest first through `add_entry.py`, one per real decision found in 
 
 Load `artifact-design`, publish the file as a new private Artifact (icon word `book`), then save the URL as `artifact` in `.journal.json`.
 
-## 6. Offer the first entry
+## 6. Offer format and the first entry
 
-End with one line offering to write the first entry now. Reply in 2 to 3 lines: file path, link, private (share from the Share menu).
+End with one line offering `/journal format` (look and entry length) and to write the first entry now with `/journal entry`. Reply in 2 to 3 lines: file path, link, private (share from the Share menu).
