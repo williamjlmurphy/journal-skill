@@ -5,8 +5,9 @@ A Claude Code skill that keeps a project's design journal as one private web pag
 - `/journal create` starts a journal. Run this first. It also runs automatically when the project has no `.journal.json`.
 - `/journal [description]` adds an entry. With no description it works out the topic from the conversation and recent commits. Say "preview" to see the draft before it is inserted.
 - `/journal edit <n>` changes an existing entry in place.
-- `/journal delete <n>` removes an entry. `/journal move <n> <to>` reorders. Everything renumbers.
+- `/journal delete <n>` removes an entry. `/journal reorder <n> <to>` reorders. Everything renumbers.
 - `/journal theme <light|dark|auto>` switches the page theme.
+- `/journal sync` compares the page's CSS with the template and fixes drift in either direction.
 
 ## Editing an entry
 
@@ -24,10 +25,10 @@ How it works:
 
 To remove or reorder entries use `delete` and `move`.
 
-## Deleting, moving and inserting
+## Deleting, reordering and inserting
 
 - `/journal delete 4` removes entry 4 after Claude confirms the title with you.
-- `/journal move 7 2` makes entry 7 become entry 2; entries 2 to 6 shift down one.
+- `/journal reorder 7 2` makes entry 7 become entry 2; entries 2 to 6 shift down one.
 - `/journal` with "put it between 3 and 4" inserts a new entry as number 4 and shifts the rest up.
 
 Each renumbers every entry, the side rail and the contents list. Links between entries inside bodies follow the renumbering.
@@ -35,6 +36,10 @@ Each renumbers every entry, the side rail and the contents list. Links between e
 ## Theme
 
 `/journal theme dark` (or `light`, or `auto` to follow the viewer's system setting). New journals default to light. Pages made before themes existed have no `data-theme` attribute, so the command refuses and tells you what to copy from the template.
+
+## Sync
+
+The page's CSS and side-rail script live in two places: each journal and `assets/journal-template.html`. If you tweak one, the other falls behind. `/journal sync` prints the differences and asks which side wins: the template overwrites the journal, or the journal overwrites the template so future journals match.
 
 ## Install
 
@@ -56,8 +61,9 @@ journal/
   scripts/new_journal.py        builds a page from the template, writes .journal.json
   scripts/add_entry.py          inserts an entry, updates rail and contents
   scripts/edit_entry.py         changes one existing entry
-  scripts/renumber.py           deletes or moves entries and renumbers
+  scripts/renumber.py           deletes or reorders entries and renumbers
   scripts/set_theme.py          switches light, dark or auto
+  scripts/check_drift.py        compares and syncs CSS between a journal and the template
   assets/journal-template.html  page CSS, side-rail script, empty skeleton
 ```
 

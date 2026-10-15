@@ -79,7 +79,7 @@ def main():
             sys.exit(f'--at must be between 1 and {n}')
         if a.at != n:
             import renumber
-            page, _ = renumber.apply(page, move=n, to=a.at)
+            page, _ = renumber.apply(page, reorder=n, to=a.at)
             n, eid = a.at, f'e{a.at:02d}'
 
     path.write_text(page, encoding='utf-8')

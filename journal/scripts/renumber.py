@@ -2,7 +2,7 @@
 """Delete or move entries, then renumber everything and rebuild the side rail and contents list.
 
   renumber.py --journal f.html --delete 4
-  renumber.py --journal f.html --move 7 --to 2     (entry 7 becomes entry 2, 2..6 shift down)
+  renumber.py --journal f.html --reorder 7 --to 2     (entry 7 becomes entry 2, 2..6 shift down)
 """
 import argparse, json, re, sys
 from pathlib import Path
@@ -12,7 +12,7 @@ CONTENTS = re.compile(r'(<nav class="col contents">.*?<ol>\n).*?(</ol>\s*</nav>)
 RAIL = re.compile(r'(<nav class="rail"[^>]*><ol>).*?(</ol></nav>)', re.S)
 
 
-def apply(page, delete=None, move=None, to=None):
+def apply(page, delete=None, reorder=None, to=None):
     ms = list(ART.finditer(page))
     if not ms:
         sys.exit('journal has no entries')
@@ -31,7 +31,7 @@ def apply(page, delete=None, move=None, to=None):
     else:
         if not 1 <= to <= len(blocks):
             sys.exit(f'--to must be between 1 and {len(blocks)}')
-        order.insert(to - 1, order.pop(idx(move)))
+        order.insert(to - 1, order.pop(idx(reorder)))
 
     mapping = {old[i]: new for new, i in enumerate(order, 1)}
     out, rail, toc = [], [], []
@@ -58,13 +58,13 @@ def main():
     ap.add_argument('--journal', required=True)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument('--delete', type=int)
-    g.add_argument('--move', type=int)
+    g.add_argument('--reorder', type=int)
     ap.add_argument('--to', type=int)
     a = ap.parse_args()
-    if a.move is not None and a.to is None:
-        sys.exit('--move needs --to')
+    if a.reorder is not None and a.to is None:
+        sys.exit('--reorder needs --to')
     path = Path(a.journal)
-    page, n = apply(path.read_text(encoding='utf-8'), a.delete, a.move, a.to)
+    page, n = apply(path.read_text(encoding='utf-8'), a.delete, a.reorder, a.to)
     path.write_text(page, encoding='utf-8')
     print(json.dumps({'entries': n}))
 

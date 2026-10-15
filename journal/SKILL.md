@@ -1,6 +1,6 @@
 ---
 name: journal
-description: Add an entry to the project's design journal, or start a new journal. Use when the user runs /journal, or asks to "journal this", "log this decision", "add a journal entry", "fix journal entry 12", or "start a design journal". The journal is one private web page (an Artifact) with one entry per design decision: what looked right, what went wrong, what replaced it, and a lesson. `/journal [description]` adds an entry; `/journal edit <n>` changes an existing entry; `/journal delete <n>`, `/journal move <n> <to>` and `/journal theme <light|dark|auto>` reshape the journal; `/journal create` starts a journal (also runs automatically when the project has no .journal.json).
+description: Add an entry to the project's design journal, or start a new journal. Use when the user runs /journal, or asks to "journal this", "log this decision", "add a journal entry", "fix journal entry 12", or "start a design journal". The journal is one private web page (an Artifact) with one entry per design decision: what looked right, what went wrong, what replaced it, and a lesson. `/journal [description]` adds an entry; `/journal edit <n>` changes an existing entry; `/journal delete <n>`, `/journal reorder <n> <to>` and `/journal theme <light|dark|auto>` reshape the journal; `/journal sync` checks the page's CSS against the template; `/journal create` starts a journal (also runs automatically when the project has no .journal.json).
 ---
 
 # /journal
@@ -8,7 +8,7 @@ description: Add an entry to the project's design journal, or start a new journa
 Keeps a design journal for the current project. One web page, one entry per design decision.
 
 - `/journal [description]` adds one entry. A description is the topic. With none, work the topic out yourself (step 1).
-- `/journal edit <n>` changes an existing entry. `/journal delete <n>` and `/journal move <n> <to>` remove or reorder entries. `/journal theme <light|dark|auto>` changes the page theme. See the sections below.
+- `/journal edit <n>` changes an existing entry. `/journal delete <n>` and `/journal reorder <n> <to>` remove or reorder entries. `/journal theme <light|dark|auto>` changes the page theme. `/journal sync` checks for CSS drift. See the sections below.
 - `/journal create` starts a new journal. If the project root has no `.journal.json`, do this first, then offer the entry. Follow `references/create.md` and stop reading here.
 
 Skill files live in `~/.claude/skills/journal/`. The journal's location and published URL are in `.journal.json` at the project root:
@@ -87,13 +87,13 @@ python3 ~/.claude/skills/journal/scripts/edit_entry.py --journal <file> --number
 
 It keeps the entry's number and position and updates the rail and contents. Then publish and report as in steps 5 and 6. 
 
-## Deleting and moving entries
+## Deleting and reordering entries
 
-`/journal delete <n>` removes entry `n`. `/journal move <n> <to>` makes entry `n` become entry `to`. Confirm a delete with the user first, naming the entry title, because the text is gone from the file (it stays in the published page's history only).
+`/journal delete <n>` removes entry `n`. `/journal reorder <n> <to>` makes entry `n` become entry `to`. Confirm a delete with the user first, naming the entry title, because the text is gone from the file (it stays in the published page's history only).
 
 ```
 python3 ~/.claude/skills/journal/scripts/renumber.py --journal <file> --delete <n>
-python3 ~/.claude/skills/journal/scripts/renumber.py --journal <file> --move <n> --to <to>
+python3 ~/.claude/skills/journal/scripts/renumber.py --journal <file> --reorder <n> --to <to>
 ```
 
 Both renumber every entry, the side rail and the contents list. Links between entries inside bodies (`href="#e05"`) follow the renumbering. Then publish and report as in steps 5 and 6, and say which numbers changed.
@@ -107,6 +107,16 @@ python3 ~/.claude/skills/journal/scripts/set_theme.py --journal <file> --theme <
 ```
 
 Pages made before themes existed have no `data-theme` attribute; the script says so instead of guessing. Publish afterwards.
+
+## Sync (CSS drift)
+
+The page's CSS and side-rail script exist twice: in each journal and in `assets/journal-template.html`. `/journal sync` compares them:
+
+```
+python3 ~/.claude/skills/journal/scripts/check_drift.py --journal <file>
+```
+
+It prints a diff, or "in sync". Show the user the differences in plain words and ask which side should win. Then rerun with `--apply template` (journal takes the template's look) or `--apply journal` (the template takes the journal's look, so future journals match). Never pick a side without asking. If the journal changed, publish afterwards.
 
 ## Never
 
