@@ -1,4 +1,4 @@
-# /journal create
+# Create a journal
 
 Starts a new journal for the current project. Also runs when the project root has no `.journal.json`.
 
@@ -23,7 +23,7 @@ If the user already answered any of these in the command, skip that question.
 Write the prologue paragraphs to a scratchpad file (blank line between paragraphs), then run:
 
 ```
-python3 ~/.claude/skills/journal/scripts/new_journal.py \
+python3 "${CLAUDE_PLUGIN_ROOT}/scripts/new_journal.py" \
   --file marketing/journal/<name>-journal.html \
   --title "<Title>" --kicker "<Kicker>" \
   --headline "<Headline>" --standfirst "<One or two sentences under the headline>" \
@@ -38,7 +38,7 @@ If the journal folder is not gitignored, say so in the reply. Do not edit `.giti
 
 ## 4. Backfill (only if asked)
 
-Add entries oldest first through `add_entry.py`, one per real decision found in the history. Same rules as `SKILL.md`: no invented events, numbers or quotes. Fewer true entries beat many thin ones.
+Add entries oldest first through `add_entry.py`, one per real decision found in the history. Same rules as the entry skill: no invented events, numbers or quotes. Fewer true entries beat many thin ones.
 
 ## 5. Publish privately
 
@@ -46,4 +46,4 @@ Load `artifact-design`, publish the file as a new private Artifact (icon word `b
 
 ## 6. Offer format and the first entry
 
-End with one line offering `/journal format` (look and entry length) and to write the first entry now with `/journal entry`. Reply in 2 to 3 lines: file path, link, private (share from the Share menu).
+End with one line offering `/journal:format` (look and entry length) and to write the first entry now with `/journal:entry`. Reply in 2 to 3 lines: file path, link, private (share from the Share menu).

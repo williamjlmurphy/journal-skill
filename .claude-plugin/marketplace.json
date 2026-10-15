@@ -1,0 +1,11 @@
+{
+  "name": "journal-skill",
+  "owner": { "name": "humanpersoninc" },
+  "plugins": [
+    {
+      "name": "journal",
+      "source": "./",
+      "description": "Keep a project's design journal as one private web page, one entry per design decision."
+    }
+  ]
+}
