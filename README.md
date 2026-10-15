@@ -2,8 +2,8 @@
 
 A Claude Code skill that keeps a project's design journal as one private web page (an Artifact), with one entry per design decision.
 
-- `/journal [description]` adds an entry.
-- `/journal create` starts a journal (also runs when the project has no `.journal.json`).
+- `/journal create` starts a journal. Run this first. It also runs automatically when the project has no `.journal.json`.
+- `/journal [description]` adds an entry. With no description it works out the topic from the conversation and recent commits.
 
 ## Install
 
@@ -19,11 +19,11 @@ Start a new session so the skill is listed.
 
 ```
 journal/
-  SKILL.md                      add-entry workflow
-  references/voice.md           entry shape, wording rules, picture HTML
+  SKILL.md                      entry point and add-entry workflow
   references/create.md          start-a-journal workflow
-  scripts/add_entry.py          inserts an entry, updates rail and contents
+  references/voice.md           entry shape, wording rules, picture HTML
   scripts/new_journal.py        builds a page from the template, writes .journal.json
+  scripts/add_entry.py          inserts an entry, updates rail and contents
   assets/journal-template.html  page CSS, side-rail script, empty skeleton
 ```
 
