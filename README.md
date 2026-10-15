@@ -6,6 +6,22 @@ A Claude Code skill that keeps a project's design journal as one private web pag
 - `/journal [description]` adds an entry. With no description it works out the topic from the conversation and recent commits. Say "preview" to see the draft before it is inserted.
 - `/journal edit <n>` changes an existing entry in place.
 
+## Editing an entry
+
+`/journal edit <n> [what to change]` rewrites entry `n` in place. Examples:
+
+- `/journal edit 12 fix the typo in the second paragraph`
+- `/journal edit 7 add the new onboarding screenshots`
+- `/journal edit 3 retitle it "Two taps too many"`
+
+How it works:
+
+1. Claude reads entry `n` from the journal file, then works out which fields change: `category`, `date`, `title`, `body`, `lesson`. Fields not mentioned stay as they are. If `body` changes, the whole body is replaced, so Claude rewrites it in full.
+2. `scripts/edit_entry.py` swaps the entry in place. Its number and position stay the same, and the side rail and contents line update to match.
+3. Claude republishes the file to the same link, as with a new entry.
+
+Reordering and deleting entries are not supported, because entry numbers are fixed. To remove one, edit the HTML by hand.
+
 ## Install
 
 User-level, so it works in any project:

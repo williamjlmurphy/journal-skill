@@ -1,6 +1,6 @@
 ---
 name: journal
-description: Add an entry to the project's design journal, or start a new journal. Use when the user runs /journal, or asks to "journal this", "log this decision", "add a journal entry", or "start a design journal". The journal is one private web page (an Artifact) with one entry per design decision: what looked right, what went wrong, what replaced it, and a lesson. `/journal [description]` adds an entry; `/journal create` starts a journal (also runs automatically when the project has no .journal.json).
+description: Add an entry to the project's design journal, or start a new journal. Use when the user runs /journal, or asks to "journal this", "log this decision", "add a journal entry", "fix journal entry 12", or "start a design journal". The journal is one private web page (an Artifact) with one entry per design decision: what looked right, what went wrong, what replaced it, and a lesson. `/journal [description]` adds an entry; `/journal edit <n>` changes an existing entry; `/journal create` starts a journal (also runs automatically when the project has no .journal.json).
 ---
 
 # /journal
