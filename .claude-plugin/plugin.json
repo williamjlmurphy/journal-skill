@@ -1,0 +1,8 @@
+{
+  "name": "journal",
+  "version": "0.2.0",
+  "description": "Keep a project's design journal as one private web page, one entry per design decision.",
+  "author": { "name": "humanpersoninc" },
+  "repository": "https://github.com/humanpersoninc/journal-skill",
+  "keywords": ["journal", "design", "documentation"]
+}
