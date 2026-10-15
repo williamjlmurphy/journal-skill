@@ -1,4 +1,4 @@
-# Voice and entry shape
+# Entry format
 
 ## Entry anatomy
 
@@ -11,24 +11,7 @@ A typical entry is 3 to 6 paragraphs:
 3. What replaced it and how it works now.
 4. Optional: what it cost or what is still open.
 
-## Voice
-
-- Plain, direct sentences. Written for someone who did not build the app.
-- Past tense for what was wrong. Present tense for how it works now.
-- Specifics over adjectives: numbers, screen names, file names, counts.
-- Own the wrong turns. Say "we assumed" and "that was wrong", not "it turned out".
-- Titles are short noun phrases with a little tension ("A second front door"). Not full sentences, not questions.
-- The lesson is one sentence that would hold for a different app.
-
-Avoid:
-
-- Em-dash asides.
-- "Not X, but Y" constructions.
-- A colon followed by a reveal.
-- Scare quotes.
-- Stock phrases: "worth noting", "it turns out", "at the end of the day", "game changer".
-- Emoji.
-- Heavy emphasis. A single `<em>` now and then is the limit.
+Match the tone and length of the journal's existing entries. Do not invent events, numbers, screen names or quotes.
 
 Plain strings in `body` become `<p>`. Inline `<em>`, `<code>` and `<a>` are allowed. A string that starts with `<` is inserted as raw HTML.
 

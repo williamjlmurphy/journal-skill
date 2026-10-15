@@ -8,6 +8,7 @@ description: Add an entry to the project's design journal, or start a new journa
 Keeps a design journal for the current project. One web page, one entry per design decision.
 
 - `/journal [description]` adds one entry. A description is the topic. With none, work the topic out yourself (step 1).
+- `/journal edit <n>` changes an existing entry (see Editing an entry).
 - `/journal create` starts a new journal. If the project root has no `.journal.json`, do this first, then offer the entry. Follow `references/create.md` and stop reading here.
 
 Skill files live in `~/.claude/skills/journal/`. The journal's location and published URL are in `.journal.json` at the project root:
@@ -31,13 +32,17 @@ A description from the user wins. Otherwise:
 
 If nothing carries a decision, say so and stop. Do not pad the journal.
 
-### 2. Write it in the journal's voice
+### 2. Write it
 
-Read `references/voice.md`, then read the last two entries in the journal so the new one matches. Never invent events, numbers, screen names or quotes. If you do not know a fact, look in the code, the commits or the conversation, or leave the sentence out.
+Read `references/entry-format.md`, then read the last two entries in the journal and match their tone and length. Never invent events, numbers, screen names or quotes. If you do not know a fact, look in the code, the commits or the conversation, or leave the sentence out.
 
 ### 3. Pictures
 
-Only add a picture when a real one exists or is cheap to take (simulator, browser pane, a file the user gave you). Copy it into the `img/` folder next to the journal file. Never invent or mock one. Skip the picture rather than fake it. The HTML snippets are in `voice.md`.
+Only add a picture when a real one exists or is cheap to take (simulator, browser pane, a file the user gave you). Copy it into the `img/` folder next to the journal file. Never invent or mock one. Skip the picture rather than fake it. The HTML snippets are in `entry-format.md`.
+
+### 3b. Preview (only if the user asked for one)
+
+If the user said "preview" or "show me first", print the drafted entry (title, category, date, body, lesson) in chat and wait for a yes or edits. Otherwise skip this and insert.
 
 ### 4. Insert it
 
@@ -69,6 +74,16 @@ Load the `artifact-design` skill before the first publish of a page.
 ### 6. Report
 
 Two or three lines: entry number and title, the link, anything skipped. Say the page is private and can be shared from the Share menu. Do not suggest other ways to host it.
+
+## Editing an entry
+
+`/journal edit <n> [what to change]` changes entry `n` in place. Read the entry in the journal file first. Write a spec with only the fields that change (`category`, `date`, `title`, `body`, `lesson`; `body` replaces the whole body) and run:
+
+```
+python3 ~/.claude/skills/journal/scripts/edit_entry.py --journal <file> --number <n> --spec <spec.json>
+```
+
+It keeps the entry's number and position and updates the rail and contents. Then publish and report as in steps 5 and 6. Reordering is not supported, because entry numbers are fixed.
 
 ## Never
 
