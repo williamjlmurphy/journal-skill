@@ -32,13 +32,13 @@ A description from the user wins. Otherwise:
 
 If nothing carries a decision, say so and stop. Do not pad the journal.
 
-### 2. Write it
+### 2. Write it in the journal's voice
 
-Read `references/entry-format.md`, then read the last two entries in the journal and match their tone and length. Never invent events, numbers, screen names or quotes. If you do not know a fact, look in the code, the commits or the conversation, or leave the sentence out.
+Read `references/voice.md`, then read the last two entries in the journal so the new one matches. Never invent events, numbers, screen names or quotes. If you do not know a fact, look in the code, the commits or the conversation, or leave the sentence out.
 
 ### 3. Pictures
 
-Only add a picture when a real one exists or is cheap to take (simulator, browser pane, a file the user gave you). Copy it into the `img/` folder next to the journal file. Never invent or mock one. Skip the picture rather than fake it. The HTML snippets are in `entry-format.md`.
+Only add a picture when a real one exists or is cheap to take (simulator, browser pane, a file the user gave you). Copy it into the `img/` folder next to the journal file. Never invent or mock one. Skip the picture rather than fake it. The HTML snippets are in `voice.md`.
 
 ### 3b. Preview (only if the user asked for one)
 

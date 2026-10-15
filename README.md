@@ -21,7 +21,7 @@ Start a new session so the skill is listed.
 journal/
   SKILL.md                      entry point and add-entry workflow
   references/create.md          start-a-journal workflow
-  references/entry-format.md    entry shape and picture HTML
+  references/voice.md           entry shape, wording rules, picture HTML
   scripts/new_journal.py        builds a page from the template, writes .journal.json
   scripts/add_entry.py          inserts an entry, updates rail and contents
   scripts/edit_entry.py         changes one existing entry
